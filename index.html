@@ -1221,19 +1221,14 @@ print("Нужно десяток до 9.0:", grades_needed([8, 8, 9, 8], 9.0))`,
     };
 
 
-    function loadData() {
-      try {
-        const emb = document.getElementById("embedded-portfolio-data");
-        if (emb && emb.textContent.trim() && emb.textContent.trim() !== "null") {
-          const p = JSON.parse(emb.textContent);
-          if (p && p.profile) {
-            state.profile = { ...DEFAULT_PROFILE, ...p.profile };
-            if (p.pin) state.pin = String(p.pin);
-            if (Array.isArray(p.subjects) && p.subjects.length) state.subjects = p.subjects;
-            if (Array.isArray(p.works)) state.works = p.works;
-            return;
-          }
-        }
+    function loadData() {fetch('https://script.google.com/macros/s/AKfycbxekMGylXTmYfIge1RLWoAcCN0_tXu8gfQFE6GC7BFuy9WT2n_KUKxBwdi6/exec')
+  .then(response => response.json())
+  .then(data => {
+    state.works = data;
+    render();
+  })
+  .catch(error => console.error('Ошибка:', error));
+      
       } catch (e) {}
 
 
